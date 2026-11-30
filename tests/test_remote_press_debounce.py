@@ -174,6 +174,49 @@ def test_scene_actions_not_applied_when_the_scene_was_only_edited(two_remotes):
     assert applied == []
 
 
+# #79: a scene that never ran has no lastTriggered. Creating or editing it
+# sends a sceneUpdated, and its actions were applied as state: HA showed its
+# lights on while they were off, until the safety net turned them back. When
+# the message does not show that the scene ran for it, nothing is applied.
+ABSENT = "absent"
+
+
+def _scene_actions_applied(me, last_triggered, with_time):
+    """Send one sceneUpdated with actions; return what was applied.
+
+    last_triggered is ABSENT, None, or an offset from the message time."""
+    applied = []
+    me._apply_scene_actions = lambda msg: applied.append(msg)
+    t0 = datetime.datetime.now(datetime.timezone.utc)
+    data = {"triggers": [{"type": "app"}],
+            "actions": [{"type": "device", "deviceId": "abc_1", "attributes": {"isOn": True}}]}
+    if last_triggered is None:
+        data["lastTriggered"] = None
+    elif last_triggered != ABSENT:
+        data["lastTriggered"] = _ts(t0 + last_triggered)
+    msg = {"type": "sceneUpdated", "data": data}
+    if with_time:
+        msg["time"] = _ts(t0)
+    L.on_message(me, None, json.dumps(msg))
+    return applied
+
+
+@pytest.mark.parametrize("last_triggered, with_time", [
+    (ABSENT, True),
+    (None, True),
+    (datetime.timedelta(0), False),
+], ids=["never-ran", "lastTriggered-null", "message-without-time"])
+def test_scene_actions_not_applied_without_proof_the_scene_ran(two_remotes, last_triggered, with_time):
+    me, fired = two_remotes
+    assert _scene_actions_applied(me, last_triggered, with_time) == []
+
+
+def test_scene_actions_applied_when_the_hub_clock_runs_slightly_ahead(two_remotes):
+    # lastTriggered a little after the message time is clock skew, not an old run.
+    me, fired = two_remotes
+    assert len(_scene_actions_applied(me, datetime.timedelta(milliseconds=200), True)) == 1
+
+
 def test_map_never_moves_back_in_time(two_remotes):
     me, fired = two_remotes
     t0 = datetime.datetime.now(datetime.timezone.utc)

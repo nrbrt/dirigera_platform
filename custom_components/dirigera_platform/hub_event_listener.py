@@ -69,8 +69,8 @@ DEBOUNCE_DELTA = datetime.timedelta(seconds=1)
 # #207 ran with 150 entities, and one request per five minutes is nothing for
 # the hub.
 SAFETY_NET_INTERVAL = 5 * 60
-# A scene trigger whose time is older than this, relative to the sceneUpdated
-# message, belongs to an earlier press.
+# A scene trigger or lastTriggered older than this, relative to the
+# sceneUpdated message, belongs to an earlier press or run.
 STALE_TRIGGER_DELTA = datetime.timedelta(seconds=5)
 CLICK_PATTERNS = {
     "singlePress": "single_click",
@@ -899,12 +899,17 @@ class hub_event_listener(threading.Thread):
         # without the actual color values, so the scene's actions are applied
         # as state. Only when the scene ran for this message: a sceneUpdated
         # also arrives when a scene is edited, and its actions are a target,
-        # not what the devices do.
+        # not what the devices do. Without both times it is unknown whether the
+        # scene ran, and then nothing is applied: a scene that never ran has
+        # no lastTriggered, and applying its actions showed its lights on
+        # while they were off (#79). A bulb that only sent colorMode then
+        # keeps its old values until the safety net reads the devices again.
         ran_at = _parse_hub_time(data.get("lastTriggered"))
-        if msg_time is None or ran_at is None or msg_time - ran_at <= STALE_TRIGGER_DELTA:
+        if msg_time is not None and ran_at is not None and msg_time - ran_at <= STALE_TRIGGER_DELTA:
             self._apply_scene_actions(msg)
         else:
-            logger.debug(f"scene last ran at {ran_at}, not applying its actions")
+            logger.debug(f"scene did not run for this message (message at {msg_time}, "
+                         f"last ran at {ran_at}), not applying its actions")
 
     def _apply_scene_actions(self, msg):
         """Apply attributes from scene actions to the corresponding entities."""

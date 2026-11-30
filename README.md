@@ -106,10 +106,10 @@ The button was made for HACS; Home Assistant says it opens the repository in the
 If an update or install stops with *"The update could not be started: The dirigera_platform directory belongs to sanjoyg/dirigera_platform"*, the Marketplace (which replaced HACS in Home Assistant 2026.11) still has the original `sanjoyg/dirigera_platform` marked as installed next to this fork. This happens when you switched from the original to this fork under HACS, or when you switch now while the original is still installed. It is a known Home Assistant bug ([home-assistant/core#193096](https://github.com/home-assistant/core/issues/193096)), with a fix under review in [home-assistant/core#193106](https://github.com/home-assistant/core/pull/193106).
 
 Until that fix is released:
-1. Go to **Settings** → **Devices & Services**, open the **Marketplace** integration and **disable** it.
+1. Open a shell on the host, for example with the **Terminal & SSH** add-on, and stop Home Assistant with `ha core stop` (on a container install, stop the container). Disabling the **Marketplace** integration under **Settings** → **Devices & Services** also works, but it is not always listed there ([#78](https://github.com/nrbrt/dirigera_platform/issues/78)).
 2. Make a copy of `/config/.storage/marketplace.repositories`.
 3. In that file, find the block with `"full_name": "sanjoyg/dirigera_platform"` and remove only its `"installed": true` line. Leave the `nrbrt/dirigera_platform` block alone.
-4. Save, enable the Marketplace again and retry the update or install.
+4. Save, start Home Assistant again with `ha core start` (or enable the Marketplace again) and retry the update or install.
 
 Do **not** uninstall the sanjoyg entry from the Marketplace ("Delete and uninstall"): that removes your Dirigera setup together with all its devices and entities. See [#78](https://github.com/nrbrt/dirigera_platform/issues/78).
 

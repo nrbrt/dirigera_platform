@@ -15,7 +15,12 @@ import voluptuous as vol
 from homeassistant import config_entries, core
 from homeassistant.exceptions import ConfigEntryNotReady
 from homeassistant.components.light import PLATFORM_SCHEMA
-from homeassistant.const import CONF_IP_ADDRESS, CONF_TOKEN, Platform
+from homeassistant.const import (
+    CONF_IP_ADDRESS,
+    CONF_TOKEN,
+    EVENT_HOMEASSISTANT_STOP,
+    Platform,
+)
 
 # Import the device class from the component that you want to support
 from homeassistant.core import HomeAssistant, callback
@@ -352,6 +357,22 @@ async def async_setup_entry(
         rooms_store=Store(hass, ROOMS_STORE_VERSION, rooms_store_key(entry.entry_id)),
     )
     hub_events.start()
+
+    # Home Assistant does not unload config entries when it stops, and the
+    # listener is a non-daemon thread, so without this the interpreter
+    # waits for it at exit (15 s on every restart). Registered right after
+    # start(), so a stop while the syncs below run is covered too. A plain
+    # listen, not listen_once: removing a one-time listener that already
+    # fired logs an exception, and unload removes it.
+    async def _async_stop_listener_on_hass_stop(_event: core.Event) -> None:
+        await hass.async_add_executor_job(hub_events.stop)
+
+    entry.async_on_unload(
+        hass.bus.async_listen(
+            EVENT_HOMEASSISTANT_STOP, _async_stop_listener_on_hass_stop
+        )
+    )
+
     try:
         # Bring renames and room moves made in the IKEA app while Home
         # Assistant was stopped into the device registry. Neither touches what
@@ -366,6 +387,7 @@ async def async_setup_entry(
     # Per-entry storage instead of a module global: a second hub entry no
     # longer clobbers the first listener, and unload stops the right one.
     hass.data[DOMAIN][entry.entry_id]["hub_events"] = hub_events
+
     # One GET /devices every few minutes instead of polling entities (#207).
     # Home Assistant's own interval: unload cancels it, and the run is a
     # background task of the entry, which unload and stopping cancel too.

@@ -28,6 +28,7 @@ from .const import (
     DOMAIN,
     CONF_ENABLED_PLATFORMS,
     DEFAULT_ENABLED_PLATFORMS,
+    PLATFORMS_BEFORE_CLIMATE,
     CONF_EXCLUDE_MATTER,
     DEVICE_SET_MODEL,
     DEFAULT_EXCLUDE_MATTER,
@@ -56,7 +57,8 @@ PLATFORMS_TO_SETUP = [  Platform.SWITCH,
                         Platform.SENSOR, 
                         Platform.COVER, 
                         Platform.FAN,
-                        Platform.SCENE]
+                        Platform.SCENE,
+                        Platform.CLIMATE]
 
 # Issue #47: which of the platforms above this entry actually sets up. Missing
 # key (every entry created before the option existed) means all of them.
@@ -244,6 +246,21 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
 
 
     hass.services.async_register(DOMAIN, "dump_data", handle_dump_data)
+    return True
+
+
+async def async_migrate_entry(hass: HomeAssistant, entry: config_entries.ConfigEntry) -> bool:
+    """1.1 -> 1.2: where every platform was selected, climate is too (#80).
+
+    That is stored as no list at all (see platform_choice). A narrower
+    selection was a choice, often because Matter already imports the rest
+    (#47), so it stays as it is; thermostats can be ticked in the options.
+    """
+    if entry.version == 1 and entry.minor_version < 2:
+        data = dict(entry.data)
+        if PLATFORMS_BEFORE_CLIMATE <= set(data.get(CONF_ENABLED_PLATFORMS) or ()):
+            del data[CONF_ENABLED_PLATFORMS]
+        hass.config_entries.async_update_entry(entry, data=data, minor_version=2)
     return True
 
 

@@ -59,9 +59,25 @@ ALL_PLATFORMS = [
     "cover",
     "fan",
     "scene",
+    "climate",
 ]
 
 DEFAULT_ENABLED_PLATFORMS = list(ALL_PLATFORMS)
+
+# Every platform there was before climate (#80), see async_migrate_entry.
+PLATFORMS_BEFORE_CLIMATE = frozenset(ALL_PLATFORMS) - {"climate"}
+
+
+def platform_choice(selected) -> dict:
+    """What to store in the entry for this selection: nothing for everything.
+
+    The full list used to be stored too, and then an entry never got a platform
+    that was added later (#80). And a list with a platform an older version does
+    not know makes that version refuse its own options form.
+    """
+    if set(ALL_PLATFORMS) <= set(selected):
+        return {}
+    return {CONF_ENABLED_PLATFORMS: selected}
 
 # Issue #49: IKEA's Matter over Thread range and the older Zigbee range sit on
 # the same hub. Someone who has already added the Matter devices to Home
@@ -107,6 +123,7 @@ PLATFORM_LABELS = {
     "cover": "Blinds and covers",
     "fan": "Air purifiers",
     "scene": "Scenes",
+    "climate": "Radiator thermostats",
 }
 
 # The id of the hub room each device was last seen in, per config entry, so a restart

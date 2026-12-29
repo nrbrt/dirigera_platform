@@ -12,13 +12,18 @@ EVENT_HOMEASSISTANT_STOP, and stop() waits for the thread only a limited time.
 3. After a plain unload the stop event no longer reaches the listener.
 4. stop() returns when the thread hangs in a connect the hub never answers, and
    the thread is a daemon, so it does not hold up the exit either.
+5. A stop while the listener reconnects is not lost, although its close() has
+   no effect on a WebSocketApp that does not run yet: the listener does not
+   connect, or closes the connection as soon as it opens.
 """
 from __future__ import annotations
 
 import logging
 import threading
+from types import SimpleNamespace
 
 import pytest
+import websocket
 from homeassistant.const import EVENT_HOMEASSISTANT_STOP
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 from test_pins import ENTRY_DATA, HUB_IP
@@ -106,3 +111,42 @@ async def test_stop_does_not_wait_for_a_hanging_thread(hass, monkeypatch, caplog
         release.set()
         await hass.async_add_executor_job(listener.join, 5)
     assert not listener.is_alive()
+
+
+class FakeWebSocketApp:
+    """Records what the listener does with its WebSocketApp."""
+
+    def __init__(self, *args, on_open=None, **kwargs):
+        self.on_open = on_open
+        self.calls = []
+
+    def run_forever(self, **kwargs):
+        self.calls.append("run_forever")
+
+    def close(self):
+        self.calls.append("close")
+
+
+@pytest.fixture
+def reconnecting_listener(hass, monkeypatch):
+    """A listener that was connected before, with its WebSocketApp replaced."""
+    monkeypatch.setattr(websocket, "WebSocketApp", FakeWebSocketApp)
+    listener = HubEventListener(SimpleNamespace(websocket_base_url="ws://hub", token="t"), hass)
+    listener._has_opened = True
+    return listener
+
+
+async def test_a_stop_before_the_new_connection_runs_prevents_it(reconnecting_listener):
+    reconnecting_listener._request_to_stop = True
+    reconnecting_listener.create_listener()
+    assert reconnecting_listener._wsapp.calls == []
+
+
+async def test_a_stop_while_connecting_closes_on_open(reconnecting_listener):
+    reconnecting_listener.create_listener()
+    app = reconnecting_listener._wsapp
+    assert app.calls == ["run_forever"]
+    reconnecting_listener._request_to_stop = True
+    app.on_open(app)
+    assert app.calls == ["run_forever", "close"]
+    assert reconnecting_listener._keepalive_timer is None

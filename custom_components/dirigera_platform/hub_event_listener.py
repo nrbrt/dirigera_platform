@@ -1336,6 +1336,12 @@ class hub_event_listener(threading.Thread):
             logger.info(f"Dirigera WebSocket closed (code={close_status_code}, msg={close_msg})")
 
     def _on_open(self, ws):
+        if self._request_to_stop:
+            # stop() ran while this connection was being made. A close() that
+            # comes before run_forever() has no effect, so close here.
+            logger.info("Dirigera WebSocket opened after the stop request, closing it")
+            ws.close()
+            return
         self._session_started_at = time.time()
         logger.info("Dirigera WebSocket opened")
         self._start_keepalive()
@@ -1466,6 +1472,11 @@ class hub_event_listener(threading.Thread):
                 on_error=self.on_error,
                 on_open=self._on_open,
                 on_close=self._on_close)
+            # stop() may have closed the previous WebSocketApp just before this
+            # one was made. A stop that comes after this check is caught in
+            # _on_open.
+            if self._request_to_stop:
+                return
             # ping_interval sends WebSocket ping frames to keep the connection alive.
             # Without this, the Dirigera hub disconnects after ~5 minutes of inactivity.
             # Note: some Dirigera firmware versions still disconnect after ~1-2 hours

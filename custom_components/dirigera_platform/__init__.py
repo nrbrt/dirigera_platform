@@ -358,12 +358,11 @@ async def async_setup_entry(
     )
     hub_events.start()
 
-    # Home Assistant does not unload config entries when it stops, and the
-    # listener is a non-daemon thread, so without this the interpreter
-    # waits for it at exit (15 s on every restart). Registered right after
-    # start(), so a stop while the syncs below run is covered too. A plain
-    # listen, not listen_once: removing a one-time listener that already
-    # fired logs an exception, and unload removes it.
+    # Home Assistant does not unload config entries when it stops, so without
+    # this nothing stops the listener and its WebSocket is never closed.
+    # Registered right after start(), so a stop while the syncs below run is
+    # covered too. A plain listen, not listen_once: removing a one-time
+    # listener that already fired logs an exception, and unload removes it.
     async def _async_stop_listener_on_hass_stop(_event: core.Event) -> None:
         await hass.async_add_executor_job(hub_events.stop)
 

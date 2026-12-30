@@ -556,8 +556,14 @@ class hub_event_listener(threading.Thread):
     # single pass with a short trailing-edge debounce.
     STALE_RECHECK_DEBOUNCE = 2.0  # seconds
 
+    # How long stop() waits for the thread. A connect or handshake the hub never
+    # answers has no timeout of its own and would block stop() without limit.
+    STOP_JOIN_TIMEOUT = 5  # seconds
+
     def __init__(self, hub : Hub, hass, discovery_coordinator=None, config_entry_id=None, rooms_store=None):
-        super().__init__()
+        # Daemon: a thread that outlives STOP_JOIN_TIMEOUT must not keep the
+        # interpreter waiting at exit.
+        super().__init__(daemon=True)
         # Scopes device-registry lookups to this hub's entry (#52).
         self._config_entry_id = config_entry_id
         self._hub : Hub = hub
@@ -1335,6 +1341,12 @@ class hub_event_listener(threading.Thread):
             logger.info(f"Dirigera WebSocket closed (code={close_status_code}, msg={close_msg})")
 
     def _on_open(self, ws):
+        if self._request_to_stop:
+            # stop() ran while this connection was being made. A close() that
+            # comes before run_forever() has no effect, so close here.
+            logger.info("Dirigera WebSocket opened after the stop request, closing it")
+            ws.close()
+            return
         self._session_started_at = time.time()
         logger.info("Dirigera WebSocket opened")
         self._start_keepalive()
@@ -1465,6 +1477,11 @@ class hub_event_listener(threading.Thread):
                 on_error=self.on_error,
                 on_open=self._on_open,
                 on_close=self._on_close)
+            # stop() may have closed the previous WebSocketApp just before this
+            # one was made. A stop that comes after this check is caught in
+            # _on_open.
+            if self._request_to_stop:
+                return
             # ping_interval sends WebSocket ping frames to keep the connection alive.
             # Without this, the Dirigera hub disconnects after ~5 minutes of inactivity.
             # Note: some Dirigera firmware versions still disconnect after ~1-2 hours
@@ -1480,8 +1497,9 @@ class hub_event_listener(threading.Thread):
             self._stop_keepalive()
 
     def stop(self):
-        # NOTE: blocks until the thread exits — call from the event loop via
-        # hass.async_add_executor_job (see async_unload_entry).
+        # NOTE: blocks until the thread exits, at most STOP_JOIN_TIMEOUT — call
+        # from the event loop via hass.async_add_executor_job (see
+        # async_unload_entry).
         logger.info("Listener request for stop..")
 
         self._request_to_stop = True
@@ -1492,9 +1510,12 @@ class hub_event_listener(threading.Thread):
                 self._wsapp.close()
         except:
             pass
-        self.join()
+        self.join(timeout=self.STOP_JOIN_TIMEOUT)
         hub_event_listener.unregister_hub(self._hub_key)
-        logger.info("Listener stopped..")
+        if self.is_alive():
+            logger.warning(f"Listener thread still running {self.STOP_JOIN_TIMEOUT}s after the stop request, not waiting for it")
+        else:
+            logger.info("Listener stopped..")
 
     def run(self):
         while True:

@@ -1,8 +1,9 @@
 """The LILJEBAGGE radiator thermostat (#80) in a real Home Assistant.
 
 The device is the hub response from sanjoyg/dirigera_platform#211, completed
-with the fields every hub device has. No thermostat was at hand: the shape of
-an event is an assumption, these tests check what happens with it.
+with the fields every hub device has. It has no relationId, like the six in the
+diagnostics file in #80. No thermostat was at hand: the shape of an event is an
+assumption, these tests check what happens with it.
 """
 from __future__ import annotations
 
@@ -32,7 +33,6 @@ FIXTURE = sorted(FIXTURES.glob("*.json"))[0].stem
 DEVICE_ID = "thermostat-01_1"
 THERMOSTAT = {
     "id": DEVICE_ID,
-    "relationId": "thermostat-01",
     "type": "unknown",
     "deviceType": "thermostat",
     "createdAt": "2026-12-01T08:00:00.000Z",
@@ -85,6 +85,10 @@ def _state(hass, domain="climate", suffix=""):
     return entity_id and hass.states.get(entity_id)
 
 
+def _device(hass, entity_id):
+    return dr.async_get(hass).async_get(er.async_get(hass).async_get(entity_id).device_id)
+
+
 @pytest.fixture
 async def climate(hass, fake_hub, captured_listener):
     """Set up with one thermostat; returns its entity_id."""
@@ -115,9 +119,25 @@ async def test_what_the_hub_reports(hass, climate):
     assert state.attributes["temperature"] == 15
     assert state.attributes["target_temp_step"] == 0.5
     assert _state(hass, "sensor", "BP01").state == "50"
-    device = dr.async_get(hass).async_get(er.async_get(hass).async_get(climate).device_id)
-    assert device.identifiers == {(DOMAIN, "thermostat-01")}
+    device = _device(hass, climate)
     assert (device.name, device.model) == ("WC", "LILJEBAGGE radiator thermostat")
+
+
+@pytest.mark.parametrize(("extra", "identifier"), [
+    ({}, "thermostat-01_1"),  # what the hub reports today
+    ({"relationId": "thermostat-01"}, "thermostat-01"),  # if it ever becomes part of a group
+])
+async def test_ids_stay_the_same(hass, fake_hub, captured_listener, extra, identifier):
+    """History, automations and dashboards hang on these ids. The restructuring
+    in 0.5 (#77) must not change them, so a failure here is not a reason to
+    adjust the test."""
+    fake_hub(FIXTURE).devices.append({**copy.deepcopy(THERMOSTAT), **extra})
+    await _setup(hass)
+    device = _device(hass, _state(hass).entity_id)
+    assert device.identifiers == {(DOMAIN, identifier)}
+    entities = er.async_entries_for_device(er.async_get(hass), device.id, include_disabled_entities=True)
+    assert {(entity.domain, entity.unique_id) for entity in entities} == {
+        ("climate", "thermostat-01_1"), ("sensor", "thermostat-01_1BP01")}
 
 
 @pytest.mark.parametrize("temperature", [5, 21.5, 35])  # 5 and 35: the ends of the range

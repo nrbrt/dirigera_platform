@@ -18,8 +18,8 @@ from .thermostat_model import Thermostat
 
 logger = logging.getLogger("custom_components.dirigera_platform")
 
-# The hub reports neither the range nor the step. The range is what a tester
-# reports in #80; the step is an assumption.
+# The hub reports neither the range nor the step. Both are what the testers
+# report in #80.
 MIN_SETPOINT = 5.0
 MAX_SETPOINT = 35.0
 SETPOINT_STEP = 0.5

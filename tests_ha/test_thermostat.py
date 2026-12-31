@@ -1,8 +1,8 @@
 """The LILJEBAGGE radiator thermostat (#80) in a real Home Assistant.
 
 The device is the hub response from sanjoyg/dirigera_platform#211, completed
-with the fields every hub device has. No thermostat was at hand: what the hub
-pushes in an event is an assumption, these tests check what happens with it.
+with the fields every hub device has. No thermostat was at hand: the shape of
+an event is an assumption, these tests check what happens with it.
 """
 from __future__ import annotations
 
@@ -120,10 +120,11 @@ async def test_what_the_hub_reports(hass, climate):
     assert (device.name, device.model) == ("WC", "LILJEBAGGE radiator thermostat")
 
 
-async def test_set_the_temperature(hass, patches, climate):
-    await _set_temperature(hass, climate, temperature=21.5)
-    assert patches == [(f"/devices/{DEVICE_ID}", [{"attributes": {"thermostatTemperatureSetPoint": 21.5}}])]
-    assert hass.states.get(climate).attributes["temperature"] == 21.5
+@pytest.mark.parametrize("temperature", [5, 21.5, 35])  # 5 and 35: the ends of the range
+async def test_set_the_temperature(hass, patches, climate, temperature):
+    await _set_temperature(hass, climate, temperature=temperature)
+    assert patches == [(f"/devices/{DEVICE_ID}", [{"attributes": {"thermostatTemperatureSetPoint": temperature}}])]
+    assert hass.states.get(climate).attributes["temperature"] == temperature
 
 
 async def test_a_refused_command_leaves_the_setpoint(hass, climate, captured_listener, monkeypatch):
@@ -141,7 +142,7 @@ async def test_a_refused_command_leaves_the_setpoint(hass, climate, captured_lis
     assert (state.attributes["current_temperature"], state.attributes["temperature"]) == (19, 15)
 
 
-@pytest.mark.parametrize("temperature", [4, 31])
+@pytest.mark.parametrize("temperature", [4, 36])
 async def test_a_temperature_out_of_range_is_not_sent(hass, patches, climate, temperature):
     with pytest.raises(ServiceValidationError):
         await _set_temperature(hass, climate, temperature=temperature)

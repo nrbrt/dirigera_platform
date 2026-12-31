@@ -18,15 +18,17 @@ from .thermostat_model import Thermostat
 
 logger = logging.getLogger("custom_components.dirigera_platform")
 
-# Not measured: the hub does not report the range or the step. Asked for in #80.
+# The hub reports neither the range nor the step. The range is what a tester
+# reports in #80; the step is an assumption.
 MIN_SETPOINT = 5.0
-MAX_SETPOINT = 30.0
+MAX_SETPOINT = 35.0
 SETPOINT_STEP = 0.5
 
 
 class ikea_thermostat_device(ikea_base_device):
-    # Not polled, like every other type. Which values the hub pushes for a
-    # thermostat is NOT measured; the safety net
+    # Not polled, like every other type. Testers in #80 see a new setpoint
+    # arrive within seconds; whether the hub also pushes the measured
+    # temperature and the battery is NOT measured. The safety net
     # (hub_event_listener.SAFETY_NET_INTERVAL) catches what an event misses.
 
     def __init__(self, hass: core.HomeAssistant, hub, thermostat: Thermostat) -> None:
@@ -41,7 +43,7 @@ class ikea_thermostat_device(ikea_base_device):
 
 
 class ikea_thermostat_climate(ikea_base_device_sensor, ClimateEntity):
-    _attr_temperature_unit = UnitOfTemperature.CELSIUS
+    _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_supported_features = ClimateEntityFeature.TARGET_TEMPERATURE
     _attr_hvac_modes = [HVACMode.HEAT]
     _attr_hvac_mode = HVACMode.HEAT
@@ -54,12 +56,19 @@ class ikea_thermostat_climate(ikea_base_device_sensor, ClimateEntity):
         super().__init__(device)
 
     @property
-    def current_temperature(self) -> float | None:
+    def native_current_temperature(self) -> float | None:
         return self._device.thermostat_local_temperature
 
     @property
-    def target_temperature(self) -> float | None:
+    def native_target_temperature(self) -> float | None:
         return self._device.thermostat_temperature_set_point
+
+    # The same three under the names Home Assistant uses before 2026.11. Newer
+    # versions ignore these, without a warning, when the native ones are there.
+    # Remove them once 2026.11 is the oldest version we support.
+    _attr_temperature_unit = _attr_native_temperature_unit
+    current_temperature = native_current_temperature
+    target_temperature = native_target_temperature
 
     async def async_set_temperature(self, **kwargs) -> None:
         # Home Assistant has checked the range; a call with only hvac_mode

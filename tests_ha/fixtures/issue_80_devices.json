@@ -1,0 +1,523 @@
+{
+ "devices": [
+  {
+   "attributes": {
+    "batteryPercentage": 86,
+    "currentTemperature": 18.5,
+    "customName": "Device 1",
+    "discriminator": "**REDACTED**",
+    "firmwareVersion": "1.2.2",
+    "hardwareVersion": "P2.1",
+    "identifyPeriod": 0,
+    "identifyStarted": "2026-01-01T00:00:00.000Z",
+    "manufacturer": "IKEA of Sweden",
+    "model": "TIMMERFLOTTE temp/hmd sensor",
+    "otaPolicy": "autoUpdate",
+    "otaProgress": 0,
+    "otaScheduleEnd": "00:00",
+    "otaScheduleStart": "00:00",
+    "otaState": "readyToCheck",
+    "otaStatus": "upToDate",
+    "permittingJoin": false,
+    "productCode": "E2314",
+    "qrCode": "**REDACTED**",
+    "serialNumber": "**REDACTED**",
+    "setupCode": "**REDACTED**",
+    "windowOpen": false
+   },
+   "capabilities": {
+    "canReceive": [
+     "customName",
+     "windowOpen"
+    ],
+    "canSend": []
+   },
+   "createdAt": "2026-01-01T00:00:00.000Z",
+   "deviceSet": [],
+   "deviceType": "environmentSensor",
+   "id": "device-01_1",
+   "isHidden": false,
+   "isReachable": true,
+   "lastSeen": "2026-01-01T00:00:00.000Z",
+   "relationId": "device-01",
+   "remoteLinks": [],
+   "room": {
+    "color": "ikea_green_no_65",
+    "icon": "rooms_sofa",
+    "id": "room-01",
+    "name": "Room 1"
+   },
+   "type": "sensor"
+  },
+  {
+   "attributes": {
+    "batteryPercentage": 86,
+    "currentRH": 39,
+    "customName": "Device 1",
+    "discriminator": "**REDACTED**",
+    "firmwareVersion": "1.2.2",
+    "hardwareVersion": "P2.1",
+    "identifyPeriod": 0,
+    "identifyStarted": "2026-01-01T00:00:00.000Z",
+    "manufacturer": "IKEA of Sweden",
+    "model": "TIMMERFLOTTE temp/hmd sensor",
+    "otaPolicy": "autoUpdate",
+    "otaProgress": 0,
+    "otaScheduleEnd": "00:00",
+    "otaScheduleStart": "00:00",
+    "otaState": "readyToCheck",
+    "otaStatus": "upToDate",
+    "permittingJoin": false,
+    "productCode": "E2314",
+    "qrCode": "**REDACTED**",
+    "serialNumber": "**REDACTED**",
+    "setupCode": "**REDACTED**",
+    "windowOpen": false
+   },
+   "capabilities": {
+    "canReceive": [
+     "customName",
+     "windowOpen"
+    ],
+    "canSend": []
+   },
+   "createdAt": "2026-01-01T00:00:00.000Z",
+   "deviceSet": [],
+   "deviceType": "environmentSensor",
+   "id": "device-01_2",
+   "isHidden": false,
+   "isReachable": true,
+   "lastSeen": "2026-01-01T00:00:00.000Z",
+   "relationId": "device-01",
+   "remoteLinks": [],
+   "type": "sensor"
+  },
+  {
+   "attributes": {
+    "batteryPercentage": 82,
+    "customName": "Device 2",
+    "discriminator": "**REDACTED**",
+    "firmwareVersion": "1.1.12",
+    "hardwareVersion": "P2.3",
+    "identifyPeriod": 0,
+    "identifyStarted": "2026-01-01T00:00:00.000Z",
+    "manufacturer": "IKEA of Sweden",
+    "model": "LILJEBAGGE radiator thermostat",
+    "otaPolicy": "autoUpdate",
+    "otaProgress": 0,
+    "otaScheduleEnd": "00:00",
+    "otaScheduleStart": "00:00",
+    "otaState": "readyToCheck",
+    "otaStatus": "upToDate",
+    "permittingJoin": false,
+    "productCode": "E2497",
+    "qrCode": "**REDACTED**",
+    "serialNumber": "**REDACTED**",
+    "setupCode": "**REDACTED**",
+    "thermostatActivePreset": "",
+    "thermostatActiveSchedule": "",
+    "thermostatCalibrationError": "noError",
+    "thermostatCalibrationStatus": "calibrated",
+    "thermostatKeypadLockout": "noLockout",
+    "thermostatLocalTemperature": 18.5,
+    "thermostatTemperatureDisplayMode": "celsius",
+    "thermostatTemperatureSetPoint": 18,
+    "windowOpen": false
+   },
+   "capabilities": {
+    "canReceive": [
+     "thermostatTemperatureSetPoint",
+     "thermostatKeypadLockout",
+     "thermostatTemperatureDisplayMode",
+     "thermostatCalibrationStatus",
+     "customName",
+     "windowOpen"
+    ],
+    "canSend": []
+   },
+   "createdAt": "2026-01-01T00:00:00.000Z",
+   "deviceSet": [],
+   "deviceType": "thermostat",
+   "id": "device-02_1",
+   "isHidden": false,
+   "isReachable": true,
+   "lastSeen": "2026-01-01T00:00:00.000Z",
+   "remoteLinks": [],
+   "room": {
+    "color": "ikea_green_no_65",
+    "icon": "rooms_sofa",
+    "id": "room-02",
+    "name": "Room 2"
+   },
+   "type": "unknown"
+  },
+  {
+   "attributes": {
+    "batteryPercentage": 87,
+    "currentTemperature": 20.100000381469727,
+    "customName": "Device 3",
+    "discriminator": "**REDACTED**",
+    "firmwareVersion": "1.2.2",
+    "hardwareVersion": "P2.1",
+    "identifyPeriod": 0,
+    "identifyStarted": "2026-01-01T00:00:00.000Z",
+    "manufacturer": "IKEA of Sweden",
+    "model": "TIMMERFLOTTE temp/hmd sensor",
+    "otaPolicy": "autoUpdate",
+    "otaProgress": 0,
+    "otaScheduleEnd": "00:00",
+    "otaScheduleStart": "00:00",
+    "otaState": "readyToCheck",
+    "otaStatus": "upToDate",
+    "permittingJoin": false,
+    "productCode": "E2314",
+    "qrCode": "**REDACTED**",
+    "serialNumber": "**REDACTED**",
+    "setupCode": "**REDACTED**",
+    "windowOpen": false
+   },
+   "capabilities": {
+    "canReceive": [
+     "customName",
+     "windowOpen"
+    ],
+    "canSend": []
+   },
+   "createdAt": "2026-01-01T00:00:00.000Z",
+   "deviceSet": [],
+   "deviceType": "environmentSensor",
+   "id": "device-03_1",
+   "isHidden": false,
+   "isReachable": true,
+   "lastSeen": "2026-01-01T00:00:00.000Z",
+   "relationId": "device-03",
+   "remoteLinks": [],
+   "room": {
+    "color": "ikea_green_no_65",
+    "icon": "rooms_sofa",
+    "id": "room-03",
+    "name": "Room 3"
+   },
+   "type": "sensor"
+  },
+  {
+   "attributes": {
+    "batteryPercentage": 87,
+    "currentRH": 37,
+    "customName": "Device 3",
+    "discriminator": "**REDACTED**",
+    "firmwareVersion": "1.2.2",
+    "hardwareVersion": "P2.1",
+    "identifyPeriod": 0,
+    "identifyStarted": "2026-01-01T00:00:00.000Z",
+    "manufacturer": "IKEA of Sweden",
+    "model": "TIMMERFLOTTE temp/hmd sensor",
+    "otaPolicy": "autoUpdate",
+    "otaProgress": 0,
+    "otaScheduleEnd": "00:00",
+    "otaScheduleStart": "00:00",
+    "otaState": "readyToCheck",
+    "otaStatus": "upToDate",
+    "permittingJoin": false,
+    "productCode": "E2314",
+    "qrCode": "**REDACTED**",
+    "serialNumber": "**REDACTED**",
+    "setupCode": "**REDACTED**",
+    "windowOpen": false
+   },
+   "capabilities": {
+    "canReceive": [
+     "customName",
+     "windowOpen"
+    ],
+    "canSend": []
+   },
+   "createdAt": "2026-01-01T00:00:00.000Z",
+   "deviceSet": [],
+   "deviceType": "environmentSensor",
+   "id": "device-03_2",
+   "isHidden": false,
+   "isReachable": true,
+   "lastSeen": "2026-01-01T00:00:00.000Z",
+   "relationId": "device-03",
+   "remoteLinks": [],
+   "type": "sensor"
+  },
+  {
+   "attributes": {
+    "batteryPercentage": 37,
+    "controlMode": "shortcut",
+    "customName": "Device 4",
+    "discriminator": "**REDACTED**",
+    "firmwareVersion": "1.9.15",
+    "hardwareVersion": "P2.0",
+    "identifyPeriod": 0,
+    "identifyStarted": "2026-01-01T00:00:00.000Z",
+    "manufacturer": "IKEA of Sweden",
+    "model": "BILRESA dual button",
+    "otaPolicy": "autoUpdate",
+    "otaProgress": 0,
+    "otaScheduleEnd": "00:00",
+    "otaScheduleStart": "00:00",
+    "otaState": "readyToCheck",
+    "otaStatus": "upToDate",
+    "permittingJoin": false,
+    "productCode": "E2489",
+    "qrCode": "**REDACTED**",
+    "relativePosition": [
+     "top"
+    ],
+    "serialNumber": "**REDACTED**",
+    "setupCode": "**REDACTED**",
+    "switchLabel": "button 1",
+    "windowOpen": false
+   },
+   "capabilities": {
+    "canReceive": [
+     "customName",
+     "windowOpen",
+     "controlModeLight",
+     "controlModeSpeaker",
+     "controlModeBlind",
+     "controlModeShortcutController"
+    ],
+    "canSend": []
+   },
+   "createdAt": "2026-01-01T00:00:00.000Z",
+   "deviceSet": [],
+   "deviceType": "genericSwitch",
+   "id": "device-04_1",
+   "isHidden": false,
+   "isReachable": true,
+   "lastSeen": "2026-01-01T00:00:00.000Z",
+   "relationId": "device-04",
+   "remoteLinks": [],
+   "room": {
+    "color": "ikea_green_no_65",
+    "icon": "rooms_sofa",
+    "id": "room-04",
+    "name": "Room 4"
+   },
+   "type": "controller"
+  },
+  {
+   "attributes": {
+    "batteryPercentage": 37,
+    "controlMode": "shortcut",
+    "customName": "Device 4",
+    "discriminator": "**REDACTED**",
+    "firmwareVersion": "1.9.15",
+    "hardwareVersion": "P2.0",
+    "identifyPeriod": 0,
+    "identifyStarted": "2026-01-01T00:00:00.000Z",
+    "manufacturer": "IKEA of Sweden",
+    "model": "BILRESA dual button",
+    "otaPolicy": "autoUpdate",
+    "otaProgress": 0,
+    "otaScheduleEnd": "00:00",
+    "otaScheduleStart": "00:00",
+    "otaState": "readyToCheck",
+    "otaStatus": "upToDate",
+    "permittingJoin": false,
+    "productCode": "E2489",
+    "qrCode": "**REDACTED**",
+    "relativePosition": [
+     "bottom"
+    ],
+    "serialNumber": "**REDACTED**",
+    "setupCode": "**REDACTED**",
+    "switchLabel": "button 2",
+    "windowOpen": false
+   },
+   "capabilities": {
+    "canReceive": [
+     "customName",
+     "windowOpen",
+     "controlModeLight",
+     "controlModeSpeaker",
+     "controlModeBlind",
+     "controlModeShortcutController"
+    ],
+    "canSend": []
+   },
+   "createdAt": "2026-01-01T00:00:00.000Z",
+   "deviceSet": [],
+   "deviceType": "genericSwitch",
+   "id": "device-04_2",
+   "isHidden": false,
+   "isReachable": true,
+   "lastSeen": "2026-01-01T00:00:00.000Z",
+   "relationId": "device-04",
+   "remoteLinks": [],
+   "type": "controller"
+  },
+  {
+   "attributes": {
+    "batteryPercentage": 48,
+    "customName": "Device 5",
+    "discriminator": "**REDACTED**",
+    "firmwareVersion": "1.1.12",
+    "hardwareVersion": "P2.3",
+    "identifyPeriod": 0,
+    "identifyStarted": "2026-01-01T00:00:00.000Z",
+    "manufacturer": "IKEA of Sweden",
+    "model": "LILJEBAGGE radiator thermostat",
+    "otaPolicy": "autoUpdate",
+    "otaProgress": 0,
+    "otaScheduleEnd": "00:00",
+    "otaScheduleStart": "00:00",
+    "otaState": "readyToCheck",
+    "otaStatus": "upToDate",
+    "permittingJoin": false,
+    "productCode": "E2497",
+    "qrCode": "**REDACTED**",
+    "serialNumber": "**REDACTED**",
+    "setupCode": "**REDACTED**",
+    "thermostatActivePreset": "",
+    "thermostatActiveSchedule": "",
+    "thermostatCalibrationError": "noError",
+    "thermostatCalibrationStatus": "calibrated",
+    "thermostatKeypadLockout": "noLockout",
+    "thermostatLocalTemperature": 19.2,
+    "thermostatTemperatureDisplayMode": "celsius",
+    "thermostatTemperatureSetPoint": 20,
+    "windowOpen": false
+   },
+   "capabilities": {
+    "canReceive": [
+     "thermostatTemperatureSetPoint",
+     "thermostatKeypadLockout",
+     "thermostatTemperatureDisplayMode",
+     "thermostatCalibrationStatus",
+     "customName",
+     "windowOpen"
+    ],
+    "canSend": []
+   },
+   "createdAt": "2026-01-01T00:00:00.000Z",
+   "deviceSet": [],
+   "deviceType": "thermostat",
+   "id": "device-05_1",
+   "isHidden": false,
+   "isReachable": true,
+   "lastSeen": "2026-01-01T00:00:00.000Z",
+   "remoteLinks": [],
+   "room": {
+    "color": "ikea_green_no_65",
+    "icon": "rooms_sofa",
+    "id": "room-01",
+    "name": "Room 1"
+   },
+   "type": "unknown"
+  },
+  {
+   "attributes": {
+    "batteryPercentage": 52,
+    "controlMode": "shortcut",
+    "customName": "Device 6",
+    "discriminator": "**REDACTED**",
+    "firmwareVersion": "1.9.15",
+    "hardwareVersion": "P2.0",
+    "identifyPeriod": 0,
+    "identifyStarted": "2026-01-01T00:00:00.000Z",
+    "manufacturer": "IKEA of Sweden",
+    "model": "BILRESA dual button",
+    "otaPolicy": "autoUpdate",
+    "otaProgress": 0,
+    "otaScheduleEnd": "00:00",
+    "otaScheduleStart": "00:00",
+    "otaState": "readyToCheck",
+    "otaStatus": "upToDate",
+    "permittingJoin": false,
+    "productCode": "E2489",
+    "qrCode": "**REDACTED**",
+    "relativePosition": [
+     "top"
+    ],
+    "serialNumber": "**REDACTED**",
+    "setupCode": "**REDACTED**",
+    "switchLabel": "button 1",
+    "windowOpen": false
+   },
+   "capabilities": {
+    "canReceive": [
+     "customName",
+     "windowOpen",
+     "controlModeLight",
+     "controlModeSpeaker",
+     "controlModeBlind",
+     "controlModeShortcutController"
+    ],
+    "canSend": []
+   },
+   "createdAt": "2026-01-01T00:00:00.000Z",
+   "deviceSet": [],
+   "deviceType": "genericSwitch",
+   "id": "device-06_1",
+   "isHidden": false,
+   "isReachable": true,
+   "lastSeen": "2026-01-01T00:00:00.000Z",
+   "relationId": "device-06",
+   "remoteLinks": [],
+   "room": {
+    "color": "ikea_green_no_65",
+    "icon": "rooms_sofa",
+    "id": "room-04",
+    "name": "Room 4"
+   },
+   "type": "controller"
+  },
+  {
+   "attributes": {
+    "batteryPercentage": 52,
+    "controlMode": "shortcut",
+    "customName": "Device 6",
+    "discriminator": "**REDACTED**",
+    "firmwareVersion": "1.9.15",
+    "hardwareVersion": "P2.0",
+    "identifyPeriod": 0,
+    "identifyStarted": "2026-01-01T00:00:00.000Z",
+    "manufacturer": "IKEA of Sweden",
+    "model": "BILRESA dual button",
+    "otaPolicy": "autoUpdate",
+    "otaProgress": 0,
+    "otaScheduleEnd": "00:00",
+    "otaScheduleStart": "00:00",
+    "otaState": "readyToCheck",
+    "otaStatus": "upToDate",
+    "permittingJoin": false,
+    "productCode": "E2489",
+    "qrCode": "**REDACTED**",
+    "relativePosition": [
+     "bottom"
+    ],
+    "serialNumber": "**REDACTED**",
+    "setupCode": "**REDACTED**",
+    "switchLabel": "button 2",
+    "windowOpen": false
+   },
+   "capabilities": {
+    "canReceive": [
+     "customName",
+     "windowOpen",
+     "controlModeLight",
+     "controlModeSpeaker",
+     "controlModeBlind",
+     "controlModeShortcutController"
+    ],
+    "canSend": []
+   },
+   "createdAt": "2026-01-01T00:00:00.000Z",
+   "deviceSet": [],
+   "deviceType": "genericSwitch",
+   "id": "device-06_2",
+   "isHidden": false,
+   "isReachable": true,
+   "lastSeen": "2026-01-01T00:00:00.000Z",
+   "relationId": "device-06",
+   "remoteLinks": [],
+   "type": "controller"
+  }
+ ],
+ "scenes": []
+}

@@ -1,0 +1,522 @@
+{
+ "devices": {
+  "dirigera_platform:device-01": {
+   "area": "Room 1",
+   "connections": [],
+   "disabled_by": null,
+   "entry_type": null,
+   "hw_version": null,
+   "manufacturer": "IKEA of Sweden",
+   "model": "TIMMERFLOTTE temp/hmd sensor",
+   "model_id": null,
+   "name": "Device 1",
+   "name_by_user": null,
+   "serial_number": null,
+   "sw_version": "1.2.2",
+   "via": null
+  },
+  "dirigera_platform:device-02_1": {
+   "area": "Room 2",
+   "connections": [],
+   "disabled_by": null,
+   "entry_type": null,
+   "hw_version": null,
+   "manufacturer": "IKEA of Sweden",
+   "model": "LILJEBAGGE radiator thermostat",
+   "model_id": null,
+   "name": "Device 2",
+   "name_by_user": null,
+   "serial_number": null,
+   "sw_version": "1.1.12",
+   "via": null
+  },
+  "dirigera_platform:device-03": {
+   "area": "Room 3",
+   "connections": [],
+   "disabled_by": null,
+   "entry_type": null,
+   "hw_version": null,
+   "manufacturer": "IKEA of Sweden",
+   "model": "TIMMERFLOTTE temp/hmd sensor",
+   "model_id": null,
+   "name": "Device 3",
+   "name_by_user": null,
+   "serial_number": null,
+   "sw_version": "1.2.2",
+   "via": null
+  },
+  "dirigera_platform:device-04": {
+   "area": "Room 4",
+   "connections": [],
+   "disabled_by": null,
+   "entry_type": null,
+   "hw_version": null,
+   "manufacturer": "IKEA of Sweden",
+   "model": "BILRESA dual button",
+   "model_id": null,
+   "name": "Device 4",
+   "name_by_user": null,
+   "serial_number": null,
+   "sw_version": "1.9.15",
+   "via": null
+  },
+  "dirigera_platform:device-05_1": {
+   "area": "Room 1",
+   "connections": [],
+   "disabled_by": null,
+   "entry_type": null,
+   "hw_version": null,
+   "manufacturer": "IKEA of Sweden",
+   "model": "LILJEBAGGE radiator thermostat",
+   "model_id": null,
+   "name": "Device 5",
+   "name_by_user": null,
+   "serial_number": null,
+   "sw_version": "1.1.12",
+   "via": null
+  },
+  "dirigera_platform:device-06": {
+   "area": "Room 4",
+   "connections": [],
+   "disabled_by": null,
+   "entry_type": null,
+   "hw_version": null,
+   "manufacturer": "IKEA of Sweden",
+   "model": "BILRESA dual button",
+   "model_id": null,
+   "name": "Device 6",
+   "name_by_user": null,
+   "serial_number": null,
+   "sw_version": "1.9.15",
+   "via": null
+  }
+ },
+ "entities": {
+  "climate|device-02_1": {
+   "device": "dirigera_platform:device-02_1",
+   "device_class": null,
+   "disabled_by": null,
+   "entity_category": null,
+   "entity_id": "climate.room_2_device_2",
+   "has_entity_name": true,
+   "hidden_by": null,
+   "original_name": null,
+   "translation_key": null,
+   "unit": null
+  },
+  "climate|device-05_1": {
+   "device": "dirigera_platform:device-05_1",
+   "device_class": null,
+   "disabled_by": null,
+   "entity_category": null,
+   "entity_id": "climate.room_1_device_5",
+   "has_entity_name": true,
+   "hidden_by": null,
+   "original_name": null,
+   "translation_key": null,
+   "unit": null
+  },
+  "sensor|device-01_1BP01": {
+   "device": "dirigera_platform:device-01",
+   "device_class": "battery",
+   "disabled_by": null,
+   "entity_category": "diagnostic",
+   "entity_id": "sensor.room_1_device_1_battery_percentage",
+   "has_entity_name": true,
+   "hidden_by": null,
+   "original_name": "Battery Percentage",
+   "translation_key": null,
+   "unit": "%"
+  },
+  "sensor|device-01_1HUM": {
+   "device": "dirigera_platform:device-01",
+   "device_class": "humidity",
+   "disabled_by": null,
+   "entity_category": null,
+   "entity_id": "sensor.room_1_device_1_humidity",
+   "has_entity_name": true,
+   "hidden_by": null,
+   "original_name": "Humidity",
+   "translation_key": null,
+   "unit": "%"
+  },
+  "sensor|device-01_1TEMP": {
+   "device": "dirigera_platform:device-01",
+   "device_class": "temperature",
+   "disabled_by": null,
+   "entity_category": null,
+   "entity_id": "sensor.room_1_device_1_temperature",
+   "has_entity_name": true,
+   "hidden_by": null,
+   "original_name": "Temperature",
+   "translation_key": null,
+   "unit": "°C"
+  },
+  "sensor|device-02_1BP01": {
+   "device": "dirigera_platform:device-02_1",
+   "device_class": "battery",
+   "disabled_by": null,
+   "entity_category": "diagnostic",
+   "entity_id": "sensor.room_2_device_2_battery_percentage",
+   "has_entity_name": true,
+   "hidden_by": null,
+   "original_name": "Battery Percentage",
+   "translation_key": null,
+   "unit": "%"
+  },
+  "sensor|device-03_1BP01": {
+   "device": "dirigera_platform:device-03",
+   "device_class": "battery",
+   "disabled_by": null,
+   "entity_category": "diagnostic",
+   "entity_id": "sensor.room_3_device_3_battery_percentage",
+   "has_entity_name": true,
+   "hidden_by": null,
+   "original_name": "Battery Percentage",
+   "translation_key": null,
+   "unit": "%"
+  },
+  "sensor|device-03_1HUM": {
+   "device": "dirigera_platform:device-03",
+   "device_class": "humidity",
+   "disabled_by": null,
+   "entity_category": null,
+   "entity_id": "sensor.room_3_device_3_humidity",
+   "has_entity_name": true,
+   "hidden_by": null,
+   "original_name": "Humidity",
+   "translation_key": null,
+   "unit": "%"
+  },
+  "sensor|device-03_1TEMP": {
+   "device": "dirigera_platform:device-03",
+   "device_class": "temperature",
+   "disabled_by": null,
+   "entity_category": null,
+   "entity_id": "sensor.room_3_device_3_temperature",
+   "has_entity_name": true,
+   "hidden_by": null,
+   "original_name": "Temperature",
+   "translation_key": null,
+   "unit": "°C"
+  },
+  "sensor|device-04_1": {
+   "device": "dirigera_platform:device-04",
+   "device_class": "battery",
+   "disabled_by": null,
+   "entity_category": "diagnostic",
+   "entity_id": "sensor.room_4_device_4",
+   "has_entity_name": false,
+   "hidden_by": null,
+   "original_name": "Device 4",
+   "translation_key": null,
+   "unit": "%"
+  },
+  "sensor|device-05_1BP01": {
+   "device": "dirigera_platform:device-05_1",
+   "device_class": "battery",
+   "disabled_by": null,
+   "entity_category": "diagnostic",
+   "entity_id": "sensor.room_1_device_5_battery_percentage",
+   "has_entity_name": true,
+   "hidden_by": null,
+   "original_name": "Battery Percentage",
+   "translation_key": null,
+   "unit": "%"
+  },
+  "sensor|device-06_1": {
+   "device": "dirigera_platform:device-06",
+   "device_class": "battery",
+   "disabled_by": null,
+   "entity_category": "diagnostic",
+   "entity_id": "sensor.room_4_device_6",
+   "has_entity_name": false,
+   "hidden_by": null,
+   "original_name": "Device 6",
+   "translation_key": null,
+   "unit": "%"
+  }
+ },
+ "hub_ids": {
+  "device-01_1": {
+   "attribute": "currentTemperature",
+   "attribute_changes": {
+    "sensor|device-01_1TEMP": "18.5 -> 19.5"
+   },
+   "reachability_flipped": {
+    "sensor|device-01_1BP01": "86 -> unavailable",
+    "sensor|device-01_1HUM": "39 -> unavailable",
+    "sensor|device-01_1TEMP": "18.5 -> unavailable"
+   },
+   "renamed": {
+    "device|dirigera_platform:device-01": "Device 1 -> Renamed device-01_1",
+    "sensor|device-01_1BP01": [
+     "friendly_name"
+    ],
+    "sensor|device-01_1HUM": [
+     "friendly_name"
+    ],
+    "sensor|device-01_1TEMP": [
+     "friendly_name"
+    ]
+   }
+  },
+  "device-01_2": {
+   "attribute": "currentRH",
+   "attribute_changes": {
+    "sensor|device-01_1HUM": "39 -> 40"
+   },
+   "reachability_flipped": {
+    "sensor|device-01_1BP01": "86 -> unavailable",
+    "sensor|device-01_1HUM": "39 -> unavailable",
+    "sensor|device-01_1TEMP": "18.5 -> unavailable"
+   },
+   "renamed": {}
+  },
+  "device-02_1": {
+   "attribute": "thermostatTemperatureSetPoint",
+   "attribute_changes": {
+    "climate|device-02_1": [
+     "temperature"
+    ]
+   },
+   "reachability_flipped": {
+    "climate|device-02_1": "heat -> unavailable",
+    "sensor|device-02_1BP01": "82 -> unavailable"
+   },
+   "renamed": {
+    "climate|device-02_1": [
+     "friendly_name"
+    ],
+    "device|dirigera_platform:device-02_1": "Device 2 -> Renamed device-02_1",
+    "sensor|device-02_1BP01": [
+     "friendly_name"
+    ]
+   }
+  },
+  "device-03_1": {
+   "attribute": "currentTemperature",
+   "attribute_changes": {
+    "sensor|device-03_1TEMP": "20.1000003814697 -> 21.1000003814697"
+   },
+   "reachability_flipped": {
+    "sensor|device-03_1BP01": "87 -> unavailable",
+    "sensor|device-03_1HUM": "37 -> unavailable",
+    "sensor|device-03_1TEMP": "20.1000003814697 -> unavailable"
+   },
+   "renamed": {
+    "device|dirigera_platform:device-03": "Device 3 -> Renamed device-03_1",
+    "sensor|device-03_1BP01": [
+     "friendly_name"
+    ],
+    "sensor|device-03_1HUM": [
+     "friendly_name"
+    ],
+    "sensor|device-03_1TEMP": [
+     "friendly_name"
+    ]
+   }
+  },
+  "device-03_2": {
+   "attribute": "currentRH",
+   "attribute_changes": {
+    "sensor|device-03_1HUM": "37 -> 38"
+   },
+   "reachability_flipped": {
+    "sensor|device-03_1BP01": "87 -> unavailable",
+    "sensor|device-03_1HUM": "37 -> unavailable",
+    "sensor|device-03_1TEMP": "20.1000003814697 -> unavailable"
+   },
+   "renamed": {}
+  },
+  "device-04_1": {
+   "attribute": "batteryPercentage",
+   "attribute_changes": {
+    "sensor|device-04_1": "37 -> 36"
+   },
+   "reachability_flipped": {
+    "sensor|device-04_1": "37 -> unavailable"
+   },
+   "renamed": {
+    "device|dirigera_platform:device-04": "Device 4 -> Renamed device-04_1",
+    "sensor|device-04_1": [
+     "friendly_name"
+    ]
+   }
+  },
+  "device-04_2": {
+   "attribute": "batteryPercentage",
+   "attribute_changes": {
+    "sensor|device-04_1": "37 -> 36"
+   },
+   "reachability_flipped": {
+    "sensor|device-04_1": "37 -> unavailable"
+   },
+   "renamed": {}
+  },
+  "device-05_1": {
+   "attribute": "thermostatTemperatureSetPoint",
+   "attribute_changes": {
+    "climate|device-05_1": [
+     "temperature"
+    ]
+   },
+   "reachability_flipped": {
+    "climate|device-05_1": "heat -> unavailable",
+    "sensor|device-05_1BP01": "48 -> unavailable"
+   },
+   "renamed": {
+    "climate|device-05_1": [
+     "friendly_name"
+    ],
+    "device|dirigera_platform:device-05_1": "Device 5 -> Renamed device-05_1",
+    "sensor|device-05_1BP01": [
+     "friendly_name"
+    ]
+   }
+  },
+  "device-06_1": {
+   "attribute": "batteryPercentage",
+   "attribute_changes": {
+    "sensor|device-06_1": "52 -> 51"
+   },
+   "reachability_flipped": {
+    "sensor|device-06_1": "52 -> unavailable"
+   },
+   "renamed": {
+    "device|dirigera_platform:device-06": "Device 6 -> Renamed device-06_1",
+    "sensor|device-06_1": [
+     "friendly_name"
+    ]
+   }
+  },
+  "device-06_2": {
+   "attribute": "batteryPercentage",
+   "attribute_changes": {
+    "sensor|device-06_1": "52 -> 51"
+   },
+   "reachability_flipped": {
+    "sensor|device-06_1": "52 -> unavailable"
+   },
+   "renamed": {}
+  }
+ },
+ "hub_writes": [],
+ "presses": {
+  "device-04_1 doublePress": [
+   {
+    "device": "dirigera_platform:device-04",
+    "entity": "sensor|device-04_1",
+    "offered": true,
+    "type": "button1_double_click"
+   }
+  ],
+  "device-04_1 longPress": [
+   {
+    "device": "dirigera_platform:device-04",
+    "entity": "sensor|device-04_1",
+    "offered": true,
+    "type": "button1_long_press"
+   }
+  ],
+  "device-04_1 singlePress": [
+   {
+    "device": "dirigera_platform:device-04",
+    "entity": "sensor|device-04_1",
+    "offered": true,
+    "type": "button1_single_click"
+   }
+  ],
+  "device-04_2 doublePress": [
+   {
+    "device": "dirigera_platform:device-04",
+    "entity": "sensor|device-04_1",
+    "offered": true,
+    "type": "button2_double_click"
+   }
+  ],
+  "device-04_2 longPress": [
+   {
+    "device": "dirigera_platform:device-04",
+    "entity": "sensor|device-04_1",
+    "offered": true,
+    "type": "button2_long_press"
+   }
+  ],
+  "device-04_2 singlePress": [
+   {
+    "device": "dirigera_platform:device-04",
+    "entity": "sensor|device-04_1",
+    "offered": true,
+    "type": "button2_single_click"
+   }
+  ],
+  "device-06_1 doublePress": [
+   {
+    "device": "dirigera_platform:device-06",
+    "entity": "sensor|device-06_1",
+    "offered": true,
+    "type": "button1_double_click"
+   }
+  ],
+  "device-06_1 longPress": [
+   {
+    "device": "dirigera_platform:device-06",
+    "entity": "sensor|device-06_1",
+    "offered": true,
+    "type": "button1_long_press"
+   }
+  ],
+  "device-06_1 singlePress": [
+   {
+    "device": "dirigera_platform:device-06",
+    "entity": "sensor|device-06_1",
+    "offered": true,
+    "type": "button1_single_click"
+   }
+  ],
+  "device-06_2 doublePress": [
+   {
+    "device": "dirigera_platform:device-06",
+    "entity": "sensor|device-06_1",
+    "offered": true,
+    "type": "button2_double_click"
+   }
+  ],
+  "device-06_2 longPress": [
+   {
+    "device": "dirigera_platform:device-06",
+    "entity": "sensor|device-06_1",
+    "offered": true,
+    "type": "button2_long_press"
+   }
+  ],
+  "device-06_2 singlePress": [
+   {
+    "device": "dirigera_platform:device-06",
+    "entity": "sensor|device-06_1",
+    "offered": true,
+    "type": "button2_single_click"
+   }
+  ]
+ },
+ "triggers": {
+  "dirigera_platform:device-04": [
+   "button1_double_click @ sensor|device-04_1",
+   "button1_long_press @ sensor|device-04_1",
+   "button1_single_click @ sensor|device-04_1",
+   "button2_double_click @ sensor|device-04_1",
+   "button2_long_press @ sensor|device-04_1",
+   "button2_single_click @ sensor|device-04_1"
+  ],
+  "dirigera_platform:device-06": [
+   "button1_double_click @ sensor|device-06_1",
+   "button1_long_press @ sensor|device-06_1",
+   "button1_single_click @ sensor|device-06_1",
+   "button2_double_click @ sensor|device-06_1",
+   "button2_long_press @ sensor|device-06_1",
+   "button2_single_click @ sensor|device-06_1"
+  ]
+ },
+ "unknown_hub_routes": []
+}

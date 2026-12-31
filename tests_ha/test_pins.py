@@ -103,22 +103,25 @@ def _down(value):
     return value - 1
 
 
-# Per device type: one attribute a hub event changes, and how.
+# Per device type: one attribute a hub event changes, and how. The parts of a
+# split sensor can share a type but not their values (TIMMERFLOTTE: temperature
+# in one, humidity in the other); then the first one the device has a value for.
 PROBES = {
-    "light": ("isOn", _flip),
-    "outlet": ("isOn", _flip),
-    "occupancySensor": ("isDetected", _flip),
-    "openCloseSensor": ("isOpen", _flip),
-    "waterSensor": ("waterLeakDetected", _flip),
-    "lightSensor": ("illuminance", _up),
-    "environmentSensor": ("currentTemperature", _up),
+    "light": [("isOn", _flip)],
+    "outlet": [("isOn", _flip)],
+    "occupancySensor": [("isDetected", _flip)],
+    "openCloseSensor": [("isOpen", _flip)],
+    "waterSensor": [("waterLeakDetected", _flip)],
+    "lightSensor": [("illuminance", _up)],
+    "environmentSensor": [("currentTemperature", _up), ("currentRH", _up)],
     # Not the power: with the plug off the integration clamps that to 0 W (#36).
-    "electricalSensor": ("totalEnergyConsumed", _up),
-    "genericSwitch": ("batteryPercentage", _down),
-    "lightController": ("batteryPercentage", _down),
+    "electricalSensor": [("totalEnergyConsumed", _up)],
+    "genericSwitch": [("batteryPercentage", _down)],
+    "lightController": [("batteryPercentage", _down)],
+    "thermostat": [("thermostatTemperatureSetPoint", _up)],
 }
 # Types with nothing to probe. Any other type without a probe is pinned as
-# "NO PROBE", so a fixture with a new device type shows the gap in its pins.
+# "NO PROBE", and test_every_hub_id_is_probed fails on that.
 UNPROBED = {"gateway"}
 
 
@@ -337,9 +340,10 @@ class Pinner:
             return {}
         if device_type not in PROBES:
             return {"attribute": f"NO PROBE for {device_type}"}
-        name, change = PROBES[device_type]
-        if name not in attrs:
-            return {"attribute": f"{name} not in the fixture"}
+        usable = [(name, change) for name, change in PROBES[device_type] if attrs.get(name) is not None]
+        if not usable:
+            return {"attribute": f"NO VALUE to probe for {device_type}"}
+        name, change = usable[0]
         await self.send({**d, "isReachable": True})
         reachable = self.snapshot()
         await self.send({**d, "isReachable": True, "attributes": {**attrs, name: change(attrs[name])}})
@@ -431,3 +435,12 @@ def test_every_pin_file_has_a_case():
     names = {_pin_name(*c) for c in CASES}
     orphans = sorted(p.stem for p in PINS.glob("*.json") if p.stem not in names)
     assert not orphans, f"pin files without a case (remove them or restore their fixture): {orphans}"
+
+
+@pytest.mark.parametrize("path", sorted(PINS.glob("*.json")), ids=lambda path: path.stem)
+def test_every_hub_id_is_probed(path):
+    """A device type without a probe is a gap in the pins, not something to pin."""
+    hub_ids = json.loads(path.read_text(encoding="utf-8"))["hub_ids"]
+    gaps = {hub_id: row["attribute"] for hub_id, row in hub_ids.items()
+            if row.get("attribute", "").startswith("NO ")}
+    assert not gaps

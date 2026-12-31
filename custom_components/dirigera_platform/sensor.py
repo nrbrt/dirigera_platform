@@ -86,6 +86,7 @@ async def async_setup_entry(
     ])
     battery_sensors.extend([battery_percentage_sensor(x) for x in platform.environment_sensors if getattr(x,"battery_percentage",None) is not None])
     battery_sensors.extend([battery_percentage_sensor(x) for x in platform.blinds if getattr(x,"battery_percentage",None) is not None])
+    battery_sensors.extend([battery_percentage_sensor(x) for x in platform.thermostats if x.battery_percentage is not None])
 
     logger.debug(f"Found {len(battery_sensors)} battery sensors...")
     async_add_entities(battery_sensors)

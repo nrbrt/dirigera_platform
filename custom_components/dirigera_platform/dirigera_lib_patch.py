@@ -3,8 +3,10 @@ import copy
 from typing import List
 
 from dirigera import Hub
+from pydantic import ValidationError
 
 from .const import MATTER_ATTRIBUTE_KEYS
+from .thermostat_model import Thermostat, dict_to_thermostat
 from dirigera.devices.outlet import Outlet, dict_to_outlet
 from dirigera.devices.environment_sensor import EnvironmentSensor, dict_to_environment_sensor
 from dirigera.devices.scene import Info, Icon, Trigger, TriggerDetails, ControllerType
@@ -294,6 +296,35 @@ class HubX(Hub):
             if sensor.id == id_:
                 return sensor
         raise ValueError(f"No environment sensor found with id {id_}")
+
+    def get_thermostats(self) -> List[Thermostat]:
+        """Fetches all radiator thermostats (LILJEBAGGE, #80). Their type is
+        "unknown", so they are recognised by deviceType.
+
+        The model was made from one trimmed device report. A thermostat that
+        does not fit it is left out with a warning; raising would fail the
+        setup of every other device of the hub."""
+        thermostats = []
+        for device in self.get("/devices"):
+            if device.get("deviceType") != "thermostat":
+                continue
+            try:
+                thermostats.append(dict_to_thermostat(device, self))
+            except ValidationError as ex:
+                # Only which fields and why: str(ex) quotes the values too, such
+                # as the device name, and this is meant for a public issue.
+                problems = "; ".join(
+                    f"{'.'.join(map(str, error['loc']))}: {error['msg']}" for error in ex.errors())
+                logger.warning(
+                    "Skipping a thermostat, the hub describes it differently than expected. Please report "
+                    "this at https://github.com/nrbrt/dirigera_platform/issues/80: %s", problems)
+        return thermostats
+
+    def get_thermostat_by_id(self, id_: str) -> Thermostat:
+        thermostat = self._get_device_data_by_id(id_)
+        if thermostat["deviceType"] != "thermostat":
+            raise ValueError("Device is not a thermostat")
+        return dict_to_thermostat(thermostat, self)
 
     def get_motion_sensors(self) -> List[MotionSensor]:
         """

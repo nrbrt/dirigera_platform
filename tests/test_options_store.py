@@ -51,7 +51,8 @@ def _run_store(**attrs):
     fn = _method("OptionsFlowHandler", "_store")
     module = ast.Module(body=[fn], type_ignores=[])
     ns = {name: getattr(CONST, name) for name in dir(CONST) if name.isupper()}
-    ns.update(CONF_IP_ADDRESS="ip_address", CONF_TOKEN="token", Dict=dict, Any=object)
+    ns.update(CONF_IP_ADDRESS="ip_address", CONF_TOKEN="token", Dict=dict, Any=object,
+              platform_choice=CONST.platform_choice)
     exec(compile(module, "config_flow.py", "exec"), ns)
 
     written = {}

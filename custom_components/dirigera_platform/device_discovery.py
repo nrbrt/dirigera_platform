@@ -30,6 +30,7 @@ DEVICE_TYPE_TO_PLATFORM = {
     "lightSensor": "sensor",  # MYGGSPRAY illuminance
     "openCloseSensor": "binary_sensor",
     "waterSensor": "binary_sensor",
+    "thermostat": "climate",  # LILJEBAGGE
 }
 
 
@@ -332,6 +333,13 @@ class DeviceDiscoveryCoordinator:
                 device_wrapper = ikea_water_sensor_device(self._hass, self._hub, sensor)
                 return ikea_water_sensor(device_wrapper)
 
+            elif device_type == "thermostat":
+                # Thermostat (LILJEBAGGE, #80): wrapper -> HA entity
+                from .thermostat import ikea_thermostat_climate, ikea_thermostat_device
+                from .thermostat_model import dict_to_thermostat
+                thermostat = dict_to_thermostat(device_data, self._hub)
+                return ikea_thermostat_climate(ikea_thermostat_device(self._hass, self._hub, thermostat))
+
             else:
                 logger.warning(f"No entity creator for device type: {device_type}")
                 return None
@@ -347,7 +355,7 @@ class DeviceDiscoveryCoordinator:
         device types that report battery_percentage. lightSensor is excluded
         on purpose: today's only lightSensor is MYGGSPRAY's split half, whose
         battery is owned by the paired motionSensor."""
-        if device_type not in ("waterSensor", "motionSensor", "occupancySensor", "openCloseSensor"):
+        if device_type not in ("waterSensor", "motionSensor", "occupancySensor", "openCloseSensor", "thermostat"):
             return
         wrapper = getattr(primary_entity, "_device", None)
         if wrapper is None or getattr(wrapper, "battery_percentage", None) is None:

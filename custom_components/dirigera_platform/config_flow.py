@@ -24,6 +24,7 @@ from .const import (
     CONF_POWER_PUSH_THROTTLE,
     CONF_ENABLED_PLATFORMS,
     DEFAULT_ENABLED_PLATFORMS,
+    platform_choice,
     CONF_EXCLUDE_MATTER,
     DEFAULT_EXCLUDE_MATTER,
     PLATFORM_LABELS,
@@ -121,6 +122,8 @@ def get_dirigera_token_step_two(ip_address, code, code_verifier):
 
 class dirigera_platform_config_flow(config_entries.ConfigFlow, domain=DOMAIN):
     VERSION = 1
+    # 2: the climate platform, see async_migrate_entry in __init__.py
+    MINOR_VERSION = 2
 
     def __init__(self):
         self.ip = None
@@ -196,7 +199,7 @@ class dirigera_platform_config_flow(config_entries.ConfigFlow, domain=DOMAIN):
             user_input[CONF_TOKEN] = token
             user_input[CONF_DEVICE_SET_MODE] = self.device_set_mode
             user_input[CONF_POWER_PUSH_THROTTLE] = self.power_push_throttle
-            user_input[CONF_ENABLED_PLATFORMS] = getattr(self, "enabled_platforms", DEFAULT_ENABLED_PLATFORMS)
+            user_input.update(platform_choice(getattr(self, "enabled_platforms", DEFAULT_ENABLED_PLATFORMS)))
             user_input[CONF_EXCLUDE_MATTER] = getattr(self, "exclude_matter", DEFAULT_EXCLUDE_MATTER)
 
             return self.async_create_entry(
@@ -303,9 +306,9 @@ class OptionsFlowHandler(config_entries.OptionsFlowWithConfigEntry):
             CONF_POWER_PUSH_THROTTLE: getattr(
                 self, "power_push_throttle", DEFAULT_POWER_PUSH_THROTTLE
             ),
-            CONF_ENABLED_PLATFORMS: getattr(
+            **platform_choice(getattr(
                 self, "enabled_platforms", DEFAULT_ENABLED_PLATFORMS
-            ),
+            )),
             # Issue #61: #49 added this to the pairing path only, so saving an
             # option without re-pairing dropped it.
             CONF_EXCLUDE_MATTER: getattr(
@@ -339,7 +342,7 @@ class OptionsFlowHandler(config_entries.OptionsFlowWithConfigEntry):
             user_input[CONF_TOKEN] = token
             user_input[CONF_DEVICE_SET_MODE] = getattr(self, "device_set_mode", DEFAULT_DEVICE_SET_MODE)
             user_input[CONF_POWER_PUSH_THROTTLE] = getattr(self, "power_push_throttle", DEFAULT_POWER_PUSH_THROTTLE)
-            user_input[CONF_ENABLED_PLATFORMS] = getattr(self, "enabled_platforms", DEFAULT_ENABLED_PLATFORMS)
+            user_input.update(platform_choice(getattr(self, "enabled_platforms", DEFAULT_ENABLED_PLATFORMS)))
             user_input[CONF_EXCLUDE_MATTER] = getattr(self, "exclude_matter", DEFAULT_EXCLUDE_MATTER)
             logger.debug("before create entry...")
 
